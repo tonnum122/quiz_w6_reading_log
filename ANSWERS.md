@@ -4,7 +4,7 @@
 รหัสนักศึกษา 67116046  
 จาก `lib/config.dart:2-10` หลักหน่วยคือ 6 จึงได้ minTitle = 3 + (6 % 3) = 3 และหลักสิบคือ 4 จึงได้ maxPages = 300 + 100 × (4 % 5) = 700
 
-## A1 · Validation
+## Ans1 · Validation
 
 `lib/validators.dart:3-10`
 
@@ -23,7 +23,7 @@ String? validateTitle(String? v) {
 - `"  abc  "` ผ่านพอดี เพราะบรรทัด 4 ตัดช่องว่างหัวท้ายก่อน บรรทัด 6 จึงเทียบความยาวของ `abc` ซึ่งเท่ากับ 3 พอดี แล้วคืน `null` ที่บรรทัด 9
 - ช่องชื่อใช้ฟังก์ชันนี้ที่ `lib/screens/add_screen.dart:47` และก่อนบันทึกต้องผ่านการตรวจทั้งฟอร์มที่ `lib/screens/add_screen.dart:26`
 
-## A2 · setState
+## Ans2 · setState
 
 ที่ `lib/screens/home_screen.dart:33` เรียก `setState(() => book.finished = true);`
 
@@ -31,7 +31,7 @@ String? validateTitle(String? v) {
 
 เมื่อใส่ setState กลับแล้วทดสอบซ้ำ ตัวนับเป็น 1/3 ตาม `screenshots/s4_done.png` เพราะ Home นับเล่มที่ finished ใหม่ที่ `lib/screens/home_screen.dart:66-72` และใช้ค่านี้เลือกเส้นขีดฆ่ากับไอคอนที่ `lib/screens/home_screen.dart:49-56`
 
-## A3 · รับผลลัพธ์จาก Add
+## Ans3 · รับผลลัพธ์จาก Add
 
 `lib/screens/home_screen.dart:18-25`
 
@@ -50,7 +50,7 @@ String? validateTitle(String? v) {
 
 ช่วงที่รอผลจากหน้า Add อาจมีการนำ Home ออกจาก widget tree ได้ จึงเช็ก `mounted` หลัง await ที่บรรทัด 23 ด้วย ถ้า State ถูก dispose ไปแล้วจะไม่เรียก setState
 
-## A4 · ข้อมูลระหว่างหน้า
+## Ans4 · ข้อมูลระหว่างหน้า
 
 - แตะแถวแล้ว Home ส่ง Book ของแถวนั้นผ่าน constructor `DetailScreen(book: book)` ที่ `lib/screens/home_screen.dart:27-31` โดย Detail รับไว้ที่ `lib/screens/detail_screen.dart:6-8`
 - เมื่อกด “อ่านจบแล้ว” หน้า Detail ส่งค่า bool คือ `true` กลับด้วย `Navigator.pop(context, true)` ที่ `lib/screens/detail_screen.dart:23-25` จากนั้น Home ตรวจผลและแก้เฉพาะเล่มที่เปิดที่ `lib/screens/home_screen.dart:32-33`
@@ -59,6 +59,6 @@ String? validateTitle(String? v) {
 
 ## การใช้ AI และแหล่งข้อมูล
 
-- ใช้ Starter, README และ Quiz_W6_Practical_TH.pdf ร่วมกับ ChatGPT (Codex) เพื่อช่วยเขียน P1–P6 ออกแบบการทดสอบ เก็บภาพจาก Flutter Widget Test และร่างคำตอบ A1–A4 พร้อมตรวจเลขบรรทัด
+- ใช้ Starter, README และ Quiz_W6_Practical_TH.pdf ร่วมกับ ChatGPT (Codex) เพื่อช่วยเขียน P1–P6 ออกแบบการทดสอบ  และร่างคำตอบ A1–A4 พร้อมตรวจเลขบรรทัด
 - การตรวจที่ทำผ่าน AI และ Flutter Test ครอบคลุมค่าขอบเขต การกด Back ชื่อยาว และการทดลองถอดแล้วใส่ setState กลับ ภาพทั้งสี่มาจากการรันแอปในชุดทดสอบ
 - ผมลองรันแอปบน Chrome ด้วยตัวเอง เพิ่มหนังสือ 3 เล่ม แล้วกด “อ่านจบแล้ว” ที่เล่มแรก พอกลับมาหน้า Home ตัวนับขึ้นว่า “อ่านจบ 1/3 เล่ม” ชื่อเล่มแรกมีเส้นขีดฆ่าและไอคอนเปลี่ยนเป็นเครื่องหมายถูก ส่วนอีกสองเล่มยังเป็นรูปหนังสือ
